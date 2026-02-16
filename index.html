@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiSmart OS1 | Production Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+          --brand-cyan: #06b6d4;
+          --brand-emerald: #10b981;
+          --bg-deep: #020617;
+          --text-main: #f8fafc;
+        }
+
+        body { 
+          font-family: 'Inter', sans-serif; 
+          background-color: var(--bg-deep); 
+          color: var(--text-main);
+          transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Light Mode Overrides */
+        body.light-theme {
+          --bg-deep: #f8fafc;
+          --text-main: #0f172a;
+          background-color: var(--bg-deep);
+          color: var(--text-main);
+        }
+
+        body.light-theme .glass-panel {
+          background: rgba(255, 255, 255, 0.8);
+          border: 1px solid rgba(0, 0, 0, 0.08);
+          box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+        
+        body.light-theme .glass-well {
+          background: rgba(241, 245, 249, 0.7);
+          border: 1px solid rgba(0, 0, 0, 0.05);
+          box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        body.light-theme aside {
+          background: #ffffff;
+          border-color: #e2e8f0;
+          box-shadow: 10px 0 30px rgba(0, 0, 0, 0.03);
+        }
+
+        body.light-theme header {
+          background: rgba(255, 255, 255, 0.8);
+          border-color: #e2e8f0;
+        }
+
+        body.light-theme .text-slate-500, 
+        body.light-theme .text-slate-400 {
+          color: #475569; /* Darker for better visibility */
+        }
+
+        body.light-theme .text-slate-100,
+        body.light-theme .text-slate-200,
+        body.light-theme .text-slate-50 {
+          color: #0f172a;
+        }
+
+        body.light-theme .bg-slate-900,
+        body.light-theme .bg-slate-950 {
+          background-color: #ffffff;
+          border-color: #e2e8f0;
+        }
+
+        body.light-theme .border-slate-800,
+        body.light-theme .border-white\/5,
+        body.light-theme .border-white\/10 {
+          border-color: #cbd5e1;
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        
+        /* Modern Scrollbar */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 20px; }
+        body:not(.light-theme) ::-webkit-scrollbar-thumb { background: #334155; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Glassmorphism Classes */
+        .glass-panel {
+          background: rgba(15, 23, 42, 0.6);
+          backdrop-filter: blur(24px);
+          border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-well {
+          background: rgba(2, 6, 23, 0.4);
+          border: 1px solid rgba(255, 255, 255, 0.03);
+          box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+        }
+
+        /* Stationery Document Styling */
+        .stationery-doc {
+          background: #ffffff;
+          color: #0f172a;
+          position: relative;
+          overflow: hidden;
+          box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+          border-top: 8px solid var(--brand-cyan);
+        }
+
+        .stationery-doc .watermark-bg {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          pointer-events: none;
+          z-index: 0;
+          opacity: 0.04;
+          filter: grayscale(1);
+          transform: rotate(-15deg);
+        }
+
+        .stationery-doc .doc-content {
+          position: relative;
+          z-index: 10;
+        }
+
+        /* Animations */
+        @keyframes subtle-glow {
+          0%, 100% { opacity: 0.8; transform: scale(1); }
+          50% { opacity: 1; transform: scale(1.02); }
+        }
+        .animate-glow { animation: subtle-glow 3s ease-in-out infinite; }
+        
+        @keyframes slide-up {
+          from { opacity: 0; transform: translateY(10px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-up { animation: slide-up 0.5s ease-out forwards; }
+
+        /* PWA specific safe areas */
+        @supports (padding: env(safe-area-inset-top)) {
+          body {
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+          }
+        }
+
+        @media print {
+          .no-print { display: none !important; }
+          body { background: white !important; color: black !important; }
+          .stationery-doc { border: none !important; box-shadow: none !important; }
+          .stationery-doc .watermark-bg { opacity: 0.08 !important; }
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.40.0",
+    "recharts": "https://esm.sh/recharts@^3.7.0",
+    "dexie": "https://esm.sh/dexie@^4.0.1"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="antialiased overflow-hidden selection:bg-cyan-500/30">
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
